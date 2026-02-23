@@ -1,0 +1,18 @@
+package com.capstone.order.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+/**
+ * Feign client for Product Service. Uses Eureka service name PRODUCT-SERVICE.
+ */
+@FeignClient(name = "product-service")
+public interface ProductClient {
+
+    @GetMapping("/products/{id}")
+    Object getProductById(@PathVariable("id") Long id);
+
+    @GetMapping("/products")
+    java.util.List<?> getProducts();
+}
